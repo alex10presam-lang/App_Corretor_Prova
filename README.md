@@ -1,21 +1,17 @@
 # Corretor de Provas
 
-**Da folha impressa à revisão das respostas, no celular.**
+**Como corrigir uma prova quando o aluno deixou uma questão em branco ou marcou duas alternativas?** O Corretor de Provas ajuda professores a organizar turmas, imprimir folhas de respostas e conferir as marcações pelo celular. Depois que o professor fotografa a folha, o aplicativo lê as alternativas e destaca as que precisam de atenção. O professor revisa as respostas antes de salvar a nota.
 
-Aplicativo desenvolvido em Flutter para organizar turmas, alunos e provas objetivas, gerar folhas de respostas em PDF e acompanhar resultados. Projeto pessoal independente, com foco na integração entre a rotina de avaliação e o processamento de imagens no dispositivo.
-
-Correção de provas objetivas com leitura da folha **no próprio celular**. O scanner identifica as marcações, destaca respostas que precisam de conferência e permite revisar a nota antes de salvar.
-
-O reconhecimento usa Dart e a biblioteca `image`. Não envia fotografias a uma API de leitura e não depende de um servidor Python. Login, consulta de provas/alunos e persistência continuam usando Firebase.
+O celular faz a leitura da foto no próprio aparelho. A aplicação completa usa o Firebase para entrar na conta, consultar alunos e provas e guardar os resultados.
 
 ## Como avaliar o projeto
 
-[Testar o scanner isoladamente](#testes-e-integração)
+**Para conhecer sem instalar:** [abra a folha de respostas de exemplo](tests/fixtures/printed_sheet.png). Os quatro quadrados nos cantos ajudam o leitor a localizar a folha na foto. O QR Code identifica a folha que será corrigida.
 
-Execute os testes de leitura óptica em Dart. Eles usam folhas sintéticas e uma imagem renderizada do próprio PDF para verificar perspectiva, orientação e marcações ambíguas.
+**Para experimentar o leitor:** no Windows, com Flutter instalado, siga a seção [Testes e integração](#testes-e-integração). O comando usa imagens de exemplo e verifica, entre outros casos, uma folha girada e questões com marcações duvidosas. Dá para fazer esse teste sem câmera e sem conta no Firebase.
 
 - **Código e testes.** [arquitetura do scanner](docs/scanner.md), [reconhecimento local](scanner/local_omr.dart) e [testes de leitura](tests/scanner_test.dart).
-- **Escopo.** Este repositório contém fontes equivalentes a `lib/` e não executa `flutter run` diretamente. A aplicação completa depende das plataformas e da configuração Firebase do projeto original. Os testes sintéticos não medem acurácia em fotos reais.
+- **O que está disponível aqui:** o código das telas e do leitor, a folha de exemplo e os testes. Para abrir o aplicativo completo, é preciso o projeto Flutter original com as pastas de plataforma e a configuração do Firebase. A precisão da leitura em provas fotografadas na sala de aula ainda precisa ser avaliada.
 
 ## Recursos
 
@@ -34,6 +30,8 @@ Para explorar o código, comece pela [arquitetura do scanner](docs/scanner.md) o
 
 ## Como usar
 
+O roteiro abaixo mostra o que o professor faz **no aplicativo completo**. Para experimentar só com os arquivos deste repositório, use o teste do leitor descrito acima.
+
 1. Gere uma folha nova pelo aplicativo e imprima sem cortar as margens.
 2. Leia o QR Code da folha.
 3. Fotografe a página inteira, com os quatro quadrados dos cantos visíveis.
@@ -49,7 +47,7 @@ Para explorar o código, comece pela [arquitetura do scanner](docs/scanner.md) o
 ## Leitura local
 
 - O gerador de PDF e o leitor compartilham a mesma definição de posições.
-- Quatro marcadores permitem corrigir a perspectiva; um padrão adicional identifica a orientação da folha.
+- Os quatro quadrados nos cantos ajudam a corrigir a inclinação da foto. Outra marca indica qual lado da folha deve ficar para cima.
 - O QR da fotografia é comparado ao QR identificado no início, para evitar troca de prova ou aluno.
 - O preenchimento é medido no interior dos círculos, com compensação local de iluminação.
 - Imagens com marcadores ausentes, baixa resolução, desfoque intenso ou alinhamento inconsistente são recusadas.
